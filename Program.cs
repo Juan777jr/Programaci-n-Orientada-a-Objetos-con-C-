@@ -43,3 +43,47 @@ Console.WriteLine($"{gM3.Nombre}: {gM3.Total()}");
 
 var pM3 = new Perro("Rex", "Labrador");
 Console.WriteLine($"{pM3.Nombre} ({pM3.Raza})");
+
+Console.WriteLine("\n=== MODULO 4 ===");
+List<Figura> figuras = [new Figura(), new RectanguloFigura(2, 3), new Triangulo(4, 5)];
+foreach (var f in figuras)
+{
+    Console.WriteLine($"{f.Nombre()}: {f.Area()}");
+}
+
+static string Describir(object? o) => o switch
+{
+    int n => $"entero {n}",
+    string s => $"texto {s}",
+    null => "nada",
+    _ => "otro"
+};
+
+Console.WriteLine(Describir(42));
+Console.WriteLine(Describir("hola"));
+Console.WriteLine(Describir(null));
+Console.WriteLine(Describir(3.5));
+
+Console.WriteLine(new Producto("Café", 4500));
+
+Console.WriteLine("\n=== MODULO 5 ===");
+Notificador[] canales = [new Email("ana@mail.com"), new Sms("3001234567")];
+foreach (var c in canales)
+{
+    c.Notificar("Tu pedido salió");
+}
+
+IDescontable item = new Camiseta(50_000m);
+Console.WriteLine(item.PrecioConDescuento(20)); 
+
+var r = new Robot();
+r.Mover();
+r.Hablar();
+
+Console.WriteLine("\n=== MODULO 6 ===");
+var carrito = new Carrito();
+carrito.Agregar("Café", 4500m);
+carrito.Agregar("Pan", 2500m);
+Console.WriteLine($"{carrito.Items.Count} ítems, total {carrito.Total}");
+
+new Servicio(new ConsoleLogger()).Ejecutar();
